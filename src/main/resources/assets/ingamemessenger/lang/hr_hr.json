@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Izvan mreže",
   "ingamemessenger.card.wrote": "Napisao/la: %s",
   "ingamemessenger.card.mention": "Spominjanje",
-  "ingamemessenger.screen.own_right": "Moje poruke s desne strane"
+  "ingamemessenger.screen.own_right": "Moje poruke s desne strane",
+  "ingamemessenger.tab.view": "Izgled",
+  "ingamemessenger.screen.shown": "Nove poruke ostaju: %s s",
+  "ingamemessenger.clear": "Očisti zaslon (povijest ostaje)",
+  "ingamemessenger.clear.earlier": "Prikaži ranije poruke",
+  "ingamemessenger.screen.slide_in": "Nove poruke klize na zaslon",
+  "ingamemessenger.screen.blur": "Zamućenje iza chata: %s",
+  "ingamemessenger.screen.blur_off": "Zamućenje iza chata: isključeno"
 }

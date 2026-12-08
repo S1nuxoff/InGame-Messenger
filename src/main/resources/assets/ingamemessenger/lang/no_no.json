@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Frakoblet",
   "ingamemessenger.card.wrote": "Skrev: %s",
   "ingamemessenger.card.mention": "Omtale",
-  "ingamemessenger.screen.own_right": "Mine meldinger til høyre"
+  "ingamemessenger.screen.own_right": "Mine meldinger til høyre",
+  "ingamemessenger.tab.view": "Visning",
+  "ingamemessenger.screen.shown": "Nye meldinger vises i: %s s",
+  "ingamemessenger.clear": "Tøm skjermen (historikken beholdes)",
+  "ingamemessenger.clear.earlier": "Vis tidligere meldinger",
+  "ingamemessenger.screen.slide_in": "Nye meldinger glir inn",
+  "ingamemessenger.screen.blur": "Uskarphet bak chatten: %s",
+  "ingamemessenger.screen.blur_off": "Uskarphet bak chatten: av"
 }

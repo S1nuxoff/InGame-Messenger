@@ -127,5 +127,12 @@
   "ingamemessenger.plain.pictures": "<%s> [%s pictures] %s",
   "ingamemessenger.plain.poll": "<%s> [poll] %s",
   "ingamemessenger.server.unreachable": "This server has InGame Messenger, but it doesn't work with your mod loader. The chat works as usual.",
-  "ingamemessenger.plain.install": "This server uses InGame Messenger. Install the mod to see stickers, voice messages, pictures and polls."
+  "ingamemessenger.plain.install": "This server uses InGame Messenger. Install the mod to see stickers, voice messages, pictures and polls.",
+  "ingamemessenger.tab.view": "View",
+  "ingamemessenger.screen.shown": "New messages stay for: %s s",
+  "ingamemessenger.clear": "Clear the screen (history stays)",
+  "ingamemessenger.clear.earlier": "Show earlier messages",
+  "ingamemessenger.screen.slide_in": "New messages slide in",
+  "ingamemessenger.screen.blur": "Blur behind the chat: %s",
+  "ingamemessenger.screen.blur_off": "Blur behind the chat: off"
 }

@@ -63,9 +63,18 @@ final class MessengerCommands {
                                     .append(InGameMessenger.hasClient(p) ? ": messenger" : ": plain chat");
                         }
                         return done(ctx.getSource(), b.length() > 0 ? b.toString() : "nobody on");
-                    }));
+                    }))
+                    .then(Commands.literal("bots").then(bots("on", true)).then(bots("off", false)));
         }
         dispatcher.register(root);
+    }
+
+    /** Test servers: the test bots talk in the general chat, or stop. */
+    private static LiteralArgumentBuilder<CommandSourceStack> bots(String word, boolean on) {
+        return Commands.literal(word).executes(ctx -> {
+            var hub = ServerSide.hub;
+            return done(ctx.getSource(), hub == null ? "off (no database)" : hub.bots(on));
+        });
     }
 
     /** mute|unmute [player time scope reason...]: the words are read by the hub's moderation. */

@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Võrguühenduseta",
   "ingamemessenger.card.wrote": "Kirjutas: %s",
   "ingamemessenger.card.mention": "Mainimine",
-  "ingamemessenger.screen.own_right": "Minu sõnumid paremal"
+  "ingamemessenger.screen.own_right": "Minu sõnumid paremal",
+  "ingamemessenger.tab.view": "Välimus",
+  "ingamemessenger.screen.shown": "Uued sõnumid on näha: %s s",
+  "ingamemessenger.clear": "Puhasta ekraan (ajalugu jääb)",
+  "ingamemessenger.clear.earlier": "Näita varasemaid",
+  "ingamemessenger.screen.slide_in": "Uued sõnumid libisevad sisse",
+  "ingamemessenger.screen.blur": "Hägusus vestluse taga: %s",
+  "ingamemessenger.screen.blur_off": "Hägusus vestluse taga: väljas"
 }

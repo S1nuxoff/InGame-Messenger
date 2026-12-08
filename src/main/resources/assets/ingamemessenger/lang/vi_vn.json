@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Ngoại tuyến",
   "ingamemessenger.card.wrote": "Đã viết: %s",
   "ingamemessenger.card.mention": "Lượt nhắc",
-  "ingamemessenger.screen.own_right": "Tin nhắn của tôi ở bên phải"
+  "ingamemessenger.screen.own_right": "Tin nhắn của tôi ở bên phải",
+  "ingamemessenger.tab.view": "Giao diện",
+  "ingamemessenger.screen.shown": "Tin nhắn mới hiển thị: %s giây",
+  "ingamemessenger.clear": "Xóa màn hình (lịch sử vẫn còn)",
+  "ingamemessenger.clear.earlier": "Hiện tin nhắn trước đó",
+  "ingamemessenger.screen.slide_in": "Tin nhắn mới trượt vào mượt mà",
+  "ingamemessenger.screen.blur": "Làm mờ sau trò chuyện: %s",
+  "ingamemessenger.screen.blur_off": "Làm mờ sau trò chuyện: tắt"
 }

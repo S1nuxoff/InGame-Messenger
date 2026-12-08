@@ -148,11 +148,20 @@ public final class ClientEvents {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        boolean ours = mc.gui.screen() instanceof ChatScreen || mc.gui.screen() instanceof SettingsScreen || mc.gui.screen() instanceof PollScreen
-                || mc.gui.screen() instanceof ImageViewScreen;
-        if (ours && Prefs.blurBehind() && mc.level != null) {
+        if (ourScreen(mc) && Prefs.blur() > 0 && mc.level != null) {
             Gfx.blur(g, partialTick);
         }
+    }
+
+    private static boolean ourScreen(Minecraft mc) {
+        return mc.gui.screen() instanceof ChatScreen || mc.gui.screen() instanceof SettingsScreen || mc.gui.screen() instanceof PollScreen
+                || mc.gui.screen() instanceof ImageViewScreen;
+    }
+
+    /** The blur strength the game uses while one of our screens is open; -1 = the game's own setting. */
+    public static int blurStrength() {
+        Minecraft mc = Minecraft.getInstance();
+        return Session.on() && mc.gui != null && ourScreen(mc) ? Prefs.blur() : -1;
     }
 
     /** After the HUD: typing line next to the closed chat, upload progress, mini player. */

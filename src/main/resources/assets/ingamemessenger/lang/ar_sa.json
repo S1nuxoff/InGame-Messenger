@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "غير متصل",
   "ingamemessenger.card.wrote": "كتب: %s",
   "ingamemessenger.card.mention": "إشارة",
-  "ingamemessenger.screen.own_right": "رسائلي على اليمين"
+  "ingamemessenger.screen.own_right": "رسائلي على اليمين",
+  "ingamemessenger.tab.view": "العرض",
+  "ingamemessenger.screen.shown": "تبقى الرسائل الجديدة: %s ث",
+  "ingamemessenger.clear": "مسح الشاشة (يبقى السجل)",
+  "ingamemessenger.clear.earlier": "عرض الرسائل السابقة",
+  "ingamemessenger.screen.slide_in": "ظهور الرسائل الجديدة بسلاسة",
+  "ingamemessenger.screen.blur": "التمويه خلف الدردشة: %s",
+  "ingamemessenger.screen.blur_off": "التمويه خلف الدردشة: معطل"
 }

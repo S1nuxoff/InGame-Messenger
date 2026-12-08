@@ -52,6 +52,9 @@ final class MessengerCommand implements TabExecutor {
             }
             return b.length() > 0 ? b.toString() : "nobody on";
         }
+        if (a.length == 2 && a[0].equals("bots") && Boolean.getBoolean("ingamemessenger.dev") && chat != null) {
+            return chat.bots(a[1].equals("on") || a[1].equals("true"));
+        }
         if (a.length == 1 && a[0].equals("reload")) {
             plugin.settings.reload();
             if (chat != null) {

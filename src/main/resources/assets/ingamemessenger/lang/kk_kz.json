@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Желіден тыс",
   "ingamemessenger.card.wrote": "Жазды: %s",
   "ingamemessenger.card.mention": "Аталу",
-  "ingamemessenger.screen.own_right": "Менің хабарламаларым оң жақта"
+  "ingamemessenger.screen.own_right": "Менің хабарламаларым оң жақта",
+  "ingamemessenger.tab.view": "Көрініс",
+  "ingamemessenger.screen.shown": "Жаңа хабарламалар көрінеді: %s с",
+  "ingamemessenger.clear": "Экранды тазалау (тарих сақталады)",
+  "ingamemessenger.clear.earlier": "Бұрынғыларды көрсету",
+  "ingamemessenger.screen.slide_in": "Жаңа хабарламалардың біркелкі пайда болуы",
+  "ingamemessenger.screen.blur": "Чат артындағы бұлыңғырлық: %s",
+  "ingamemessenger.screen.blur_off": "Чат артындағы бұлыңғырлық: жоқ"
 }

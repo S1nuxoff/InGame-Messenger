@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Bezsaistē",
   "ingamemessenger.card.wrote": "Uzrakstīja: %s",
   "ingamemessenger.card.mention": "Pieminēšana",
-  "ingamemessenger.screen.own_right": "Manas ziņas labajā pusē"
+  "ingamemessenger.screen.own_right": "Manas ziņas labajā pusē",
+  "ingamemessenger.tab.view": "Izskats",
+  "ingamemessenger.screen.shown": "Jaunās ziņas redzamas: %s s",
+  "ingamemessenger.clear": "Notīrīt ekrānu (vēsture paliek)",
+  "ingamemessenger.clear.earlier": "Rādīt agrākās ziņas",
+  "ingamemessenger.screen.slide_in": "Jaunās ziņas ieslīd vienmērīgi",
+  "ingamemessenger.screen.blur": "Izpludinājums aiz tērzēšanas: %s",
+  "ingamemessenger.screen.blur_off": "Izpludinājums aiz tērzēšanas: izslēgts"
 }

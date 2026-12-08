@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Извън линия",
   "ingamemessenger.card.wrote": "Написа: %s",
   "ingamemessenger.card.mention": "Споменаване",
-  "ingamemessenger.screen.own_right": "Моите съобщения вдясно"
+  "ingamemessenger.screen.own_right": "Моите съобщения вдясно",
+  "ingamemessenger.tab.view": "Изглед",
+  "ingamemessenger.screen.shown": "Новите съобщения се виждат: %s с",
+  "ingamemessenger.clear": "Изчисти екрана (историята остава)",
+  "ingamemessenger.clear.earlier": "Покажи по-ранните",
+  "ingamemessenger.screen.slide_in": "Плавно появяване на новите съобщения",
+  "ingamemessenger.screen.blur": "Размазване зад чата: %s",
+  "ingamemessenger.screen.blur_off": "Размазване зад чата: изключено"
 }

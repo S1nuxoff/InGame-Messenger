@@ -127,5 +127,12 @@
   "ingamemessenger.plain.pictures": "<%s> [фото: %s] %s",
   "ingamemessenger.plain.poll": "<%s> [опрос] %s",
   "ingamemessenger.server.unreachable": "На сервере есть InGame Messenger, но с вашим загрузчиком модов он не работает. Чат работает как обычно.",
-  "ingamemessenger.plain.install": "На этом сервере есть InGame Messenger. Установите мод, чтобы видеть стикеры, голосовые, фото и опросы."
+  "ingamemessenger.plain.install": "На этом сервере есть InGame Messenger. Установите мод, чтобы видеть стикеры, голосовые, фото и опросы.",
+  "ingamemessenger.tab.view": "Вид",
+  "ingamemessenger.screen.shown": "Новые сообщения видны: %s с",
+  "ingamemessenger.clear": "Очистить экран (история останется)",
+  "ingamemessenger.clear.earlier": "Показать раньше",
+  "ingamemessenger.screen.slide_in": "Плавное появление новых сообщений",
+  "ingamemessenger.screen.blur": "Размытие за чатом: %s",
+  "ingamemessenger.screen.blur_off": "Размытие за чатом: нет"
 }

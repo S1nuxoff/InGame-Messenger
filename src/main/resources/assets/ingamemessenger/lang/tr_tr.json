@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Çevrimdışı",
   "ingamemessenger.card.wrote": "Yazdı: %s",
   "ingamemessenger.card.mention": "Bahsetme",
-  "ingamemessenger.screen.own_right": "Benim mesajlarım sağda"
+  "ingamemessenger.screen.own_right": "Benim mesajlarım sağda",
+  "ingamemessenger.tab.view": "Görünüm",
+  "ingamemessenger.screen.shown": "Yeni mesajlar kalır: %s sn",
+  "ingamemessenger.clear": "Ekranı temizle (geçmiş kalır)",
+  "ingamemessenger.clear.earlier": "Önceki mesajları göster",
+  "ingamemessenger.screen.slide_in": "Yeni mesajlar kayarak gelir",
+  "ingamemessenger.screen.blur": "Sohbetin arkasındaki bulanıklık: %s",
+  "ingamemessenger.screen.blur_off": "Sohbetin arkasındaki bulanıklık: kapalı"
 }

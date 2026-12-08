@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Offline",
   "ingamemessenger.card.wrote": "Napísal(a): %s",
   "ingamemessenger.card.mention": "Spomenutie",
-  "ingamemessenger.screen.own_right": "Moje správy vpravo"
+  "ingamemessenger.screen.own_right": "Moje správy vpravo",
+  "ingamemessenger.tab.view": "Vzhľad",
+  "ingamemessenger.screen.shown": "Nové správy zostanú: %s s",
+  "ingamemessenger.clear": "Vyčistiť obrazovku (história zostane)",
+  "ingamemessenger.clear.earlier": "Zobraziť staršie správy",
+  "ingamemessenger.screen.slide_in": "Plynulé zobrazenie nových správ",
+  "ingamemessenger.screen.blur": "Rozmazanie za chatom: %s",
+  "ingamemessenger.screen.blur_off": "Rozmazanie za chatom: vypnuté"
 }

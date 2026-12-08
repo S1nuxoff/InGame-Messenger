@@ -187,21 +187,25 @@ public final class ChatInput {
         Gfx.pop(g);
     }
 
-    // column footer: settings (level with the input), search above it
+    // column footer: settings (level with the input), search above it, "clear the screen" above that
 
     private static int gearY(int sh) {
         return fieldY(sh) + (H - ITEM) / 2;
     }
 
     private static int footTop(int sh) {
-        return gearY(sh) - ITEM;
+        return gearY(sh) - 2 * ITEM;
     }
 
     private static void drawFoot(GuiGraphicsExtractor g, int sh, int mx, int my, int cx) {
-        int gy = gearY(sh), sy = gy - ITEM;
+        int gy = gearY(sh), sy = gy - ITEM, cy = sy - ITEM;
         boolean inSide = mx >= sideX && mx < sideX + ChatMotion.SIDEBAR;
         Panel.drawIcon(g, "gear", cx + 3, gy + 5, ICON - 6, inSide && my >= gy && my < gy + ITEM ? 0xFFFFFFFF : 0xB3C8CCD8);
         Panel.drawIcon(g, "search", cx + 3, sy + 5, ICON - 6, searching ? 0xFF9C8CFF : inSide && my >= sy && my < sy + ITEM ? 0xFFFFFFFF : 0xB3C8CCD8);
+        if (!searching) {
+            Panel.drawIcon(g, "clear", cx + 3, cy + 5, ICON - 6, !Feed.canClear() ? 0x50C8CCD8
+                    : inSide && my >= cy && my < cy + ITEM ? 0xFFFFFFFF : 0xB3C8CCD8);
+        }
     }
 
     /** Footer button under the mouse, as an item (for its tooltip). */
@@ -209,25 +213,32 @@ public final class ChatInput {
         if (mx < sideX || mx >= sideX + ChatMotion.SIDEBAR) {
             return null;
         }
-        int gy = gearY(sh), sy = gy - ITEM;
+        int gy = gearY(sh), sy = gy - ITEM, cy = sy - ITEM;
         if (my >= gy && my < gy + ITEM) {
             return new Item(0, Component.translatable("ingamemessenger.screen.title").getString(), gy);
         }
         if (my >= sy && my < sy + ITEM) {
             return new Item(0, Component.translatable("ingamemessenger.search.hint").getString(), sy);
         }
+        if (!searching && my >= cy && my < cy + ITEM) {
+            return new Item(0, Component.translatable("ingamemessenger.clear").getString(), cy);
+        }
         return null;
     }
 
     private static boolean clickFoot(ChatScreen screen, double mx, double my) {
         int sh = screen.height;
-        int gy = gearY(sh), sy = gy - ITEM;
+        int gy = gearY(sh), sy = gy - ITEM, cy = sy - ITEM;
         if (my >= gy && my < gy + ITEM) {
             Minecraft.getInstance().gui.setScreen(new SettingsScreen(screen));
             return true;
         }
         if (my >= sy && my < sy + ITEM) {
             toggleSearch(screen);
+            return true;
+        }
+        if (!searching && my >= cy && my < cy + ITEM) {
+            Feed.clearScreen();
             return true;
         }
         return false;

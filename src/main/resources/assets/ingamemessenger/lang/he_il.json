@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "מנותק",
   "ingamemessenger.card.wrote": "כתב: %s",
   "ingamemessenger.card.mention": "אזכור",
-  "ingamemessenger.screen.own_right": "ההודעות שלי בימין"
+  "ingamemessenger.screen.own_right": "ההודעות שלי בימין",
+  "ingamemessenger.tab.view": "תצוגה",
+  "ingamemessenger.screen.shown": "הודעות חדשות נשארות: %s ש׳",
+  "ingamemessenger.clear": "ניקוי המסך (ההיסטוריה נשמרת)",
+  "ingamemessenger.clear.earlier": "הצגת הודעות קודמות",
+  "ingamemessenger.screen.slide_in": "הודעות חדשות מופיעות בהחלקה",
+  "ingamemessenger.screen.blur": "טשטוש מאחורי הצ'אט: %s",
+  "ingamemessenger.screen.blur_off": "טשטוש מאחורי הצ'אט: כבוי"
 }

@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Offline",
   "ingamemessenger.card.wrote": "Napisał(a): %s",
   "ingamemessenger.card.mention": "Wspomnienie",
-  "ingamemessenger.screen.own_right": "Moje wiadomości po prawej"
+  "ingamemessenger.screen.own_right": "Moje wiadomości po prawej",
+  "ingamemessenger.tab.view": "Wygląd",
+  "ingamemessenger.screen.shown": "Nowe wiadomości widać: %s s",
+  "ingamemessenger.clear": "Wyczyść ekran (historia zostaje)",
+  "ingamemessenger.clear.earlier": "Pokaż wcześniejsze",
+  "ingamemessenger.screen.slide_in": "Płynne pojawianie się nowych wiadomości",
+  "ingamemessenger.screen.blur": "Rozmycie za czatem: %s",
+  "ingamemessenger.screen.blur_off": "Rozmycie za czatem: brak"
 }

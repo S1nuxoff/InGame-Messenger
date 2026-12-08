@@ -576,6 +576,8 @@ final class AutoTest {
                 ChatInput.stopSearch(chat());
             }
         }, () -> !ChatInput.searching(), 60, false));
+        s.add(new Step("screen cleared", Feed::clearScreen, () -> !Feed.canClear(), 60, true));
+        s.add(new Step("earlier shown", Feed::showEarlier, () -> Feed.canClear(), 60, true));
         s.add(new Step("command", () -> {
             sentAt = System.currentTimeMillis();
             type("/help");
@@ -664,7 +666,7 @@ final class AutoTest {
             openChat();
             Panel.openFresh();
         }, () -> Panel.open, 60, true));
-        for (int t = 0; t < 3; t++) {
+        for (int t = 0; t < 4; t++) {
             int tab = t;
             s.add(new Step("settings, tab " + (t + 1), () -> {
                 Panel.open = false;

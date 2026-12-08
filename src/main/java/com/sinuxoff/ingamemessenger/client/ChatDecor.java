@@ -53,10 +53,12 @@ final class ChatDecor {
                 shownNames.remove(key); // not a component this version reads: our look
             }
         }
+        Feed.changed();
     }
 
     static void forgetServerNames() {
         shownNames.clear();
+        Feed.changed();
     }
 
     /** The widest a name line gets; a longer rank is cut, the name itself never. */

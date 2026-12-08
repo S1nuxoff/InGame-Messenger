@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "오프라인",
   "ingamemessenger.card.wrote": "작성자: %s",
   "ingamemessenger.card.mention": "언급",
-  "ingamemessenger.screen.own_right": "내 메시지를 오른쪽에"
+  "ingamemessenger.screen.own_right": "내 메시지를 오른쪽에",
+  "ingamemessenger.tab.view": "보기",
+  "ingamemessenger.screen.shown": "새 메시지 표시 시간: %s초",
+  "ingamemessenger.clear": "화면 지우기 (기록은 남음)",
+  "ingamemessenger.clear.earlier": "이전 메시지 보기",
+  "ingamemessenger.screen.slide_in": "새 메시지가 부드럽게 나타남",
+  "ingamemessenger.screen.blur": "채팅 뒤 흐림: %s",
+  "ingamemessenger.screen.blur_off": "채팅 뒤 흐림: 끔"
 }

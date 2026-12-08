@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "ออฟไลน์",
   "ingamemessenger.card.wrote": "เขียนว่า: %s",
   "ingamemessenger.card.mention": "การกล่าวถึง",
-  "ingamemessenger.screen.own_right": "ข้อความของฉันอยู่ทางขวา"
+  "ingamemessenger.screen.own_right": "ข้อความของฉันอยู่ทางขวา",
+  "ingamemessenger.tab.view": "มุมมอง",
+  "ingamemessenger.screen.shown": "ข้อความใหม่แสดง: %s วินาที",
+  "ingamemessenger.clear": "ล้างหน้าจอ (ประวัติยังอยู่)",
+  "ingamemessenger.clear.earlier": "แสดงข้อความก่อนหน้า",
+  "ingamemessenger.screen.slide_in": "ข้อความใหม่เลื่อนเข้ามาอย่างนุ่มนวล",
+  "ingamemessenger.screen.blur": "ความเบลอด้านหลังแชท: %s",
+  "ingamemessenger.screen.blur_off": "ความเบลอด้านหลังแชท: ปิด"
 }

@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Brez povezave",
   "ingamemessenger.card.wrote": "Napisal: %s",
   "ingamemessenger.card.mention": "Omemba",
-  "ingamemessenger.screen.own_right": "Moja sporočila na desni"
+  "ingamemessenger.screen.own_right": "Moja sporočila na desni",
+  "ingamemessenger.tab.view": "Videz",
+  "ingamemessenger.screen.shown": "Nova sporočila ostanejo: %s s",
+  "ingamemessenger.clear": "Počisti zaslon (zgodovina ostane)",
+  "ingamemessenger.clear.earlier": "Prikaži starejša sporočila",
+  "ingamemessenger.screen.slide_in": "Nova sporočila zdrsnejo na zaslon",
+  "ingamemessenger.screen.blur": "Zameglitev za klepetom: %s",
+  "ingamemessenger.screen.blur_off": "Zameglitev za klepetom: izklopljeno"
 }

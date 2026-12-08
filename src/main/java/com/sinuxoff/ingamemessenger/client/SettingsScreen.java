@@ -11,12 +11,12 @@ import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-/** Settings window with three tabs: Chat, Packs (the server's packs) and Sound. */
+/** Settings window with four tabs: Chat, View (how the chat looks), Sound and Packs (the server's packs). */
 final class SettingsScreen extends BaseScreen {
     private static final int WIN_W = 326, COL = 310, MAX_H = 392, ROW = 22, GAP = 5;
     private static final int TITLE_COLOR = 0xF2F3F7, DARK = 0x8E95A6;
     private static final int TEXT = 0xFFFFFF, MUTED = 0xA0A0A0;
-    private static final int CHAT = 0, PACKS = 1, SOUND = 2, TABS = 3;
+    private static final int CHAT = 0, PACKS = 1, SOUND = 2, VIEW = 3, TABS = 4;
 
     /** Remembered while the window is closed. */
     private static int tab = CHAT;
@@ -58,14 +58,14 @@ final class SettingsScreen extends BaseScreen {
 
     /** The muted players row on the Chat tab. */
     private int mutedY() {
-        return contentY() + 6 * (ROW + GAP) + 4 + 3 * (28 + GAP) + 4;
+        return contentY() + 5 * (ROW + GAP) + 4;
     }
 
     // tabs, top right
     private static final int TAB_W = 52, TAB_H = 18;
 
     private int tabX(int i) {
-        int order = i == SOUND ? 1 : i == CHAT ? 0 : i == PACKS ? 2 : 3;
+        int order = i == CHAT ? 0 : i == VIEW ? 1 : i == SOUND ? 2 : 3;
         return left() + COL - TABS * TAB_W - (TABS - 1) * 3 + order * (TAB_W + 3);
     }
 
@@ -89,15 +89,6 @@ final class SettingsScreen extends BaseScreen {
             y += ROW + GAP;
             addRenderableWidget(new Glass.Switch(x, y, COL, ROW, () -> Component.translatable("ingamemessenger.screen.keep_open"),
                     Prefs::keepOpen, () -> true, Prefs::toggleKeepOpen));
-            y += ROW + GAP + 4;
-            addRenderableWidget(new Glass.Slider(x, y, COL, 28, Prefs.MIN_SCALE, Prefs.MAX_SCALE, Prefs.chatScale(),
-                    v -> Component.translatable("ingamemessenger.screen.scale", v), Prefs::setChatScale));
-            y += 28 + GAP;
-            addRenderableWidget(new Glass.Slider(x, y, COL, 28, Prefs.MIN_LINES, Prefs.MAX_LINES, Prefs.stickerLines(),
-                    v -> Component.translatable("ingamemessenger.screen.size", v), Prefs::setStickerLines));
-            y += 28 + GAP;
-            addRenderableWidget(new Glass.Slider(x, y, COL, 28, Prefs.MIN_HEIGHT, Prefs.MAX_HEIGHT, Prefs.chatHeight(),
-                    v -> Component.translatable("ingamemessenger.screen.height", v), Prefs::setChatHeight));
             // muted players: count (drawn) and a button to unmute all
             addRenderableWidget(new Glass.Button(x + COL - 108, mutedY() + 3, 104, ROW - 6, () -> Component.translatable("ingamemessenger.screen.unmute"),
                     false, Prefs::unmuteAll) {
@@ -107,6 +98,28 @@ final class SettingsScreen extends BaseScreen {
                     super.draw(g, mx, my, pt);
                 }
             });
+        } else if (tab == VIEW) {
+            int y = contentY();
+            addRenderableWidget(new Glass.Slider(x, y, COL, 28, Prefs.MIN_SCALE, Prefs.MAX_SCALE, Prefs.chatScale(),
+                    v -> Component.translatable("ingamemessenger.screen.scale", v), Prefs::setChatScale));
+            y += 28 + GAP;
+            addRenderableWidget(new Glass.Slider(x, y, COL, 28, Prefs.MIN_HEIGHT, Prefs.MAX_HEIGHT, Prefs.chatHeight(),
+                    v -> Component.translatable("ingamemessenger.screen.height", v), Prefs::setChatHeight));
+            y += 28 + GAP;
+            addRenderableWidget(new Glass.Slider(x, y, COL, 28, Prefs.MIN_LINES, Prefs.MAX_LINES, Prefs.stickerLines(),
+                    v -> Component.translatable("ingamemessenger.screen.size", v), Prefs::setStickerLines));
+            y += 28 + GAP;
+            addRenderableWidget(new Glass.Slider(x, y, COL, 28, Prefs.MIN_SHOWN, Prefs.MAX_SHOWN, Prefs.shownSeconds(),
+                    v -> Component.translatable("ingamemessenger.screen.shown", v), Prefs::setShownSeconds));
+            //? if >=1.21 {
+            y += 28 + GAP;
+            addRenderableWidget(new Glass.Slider(x, y, COL, 28, 0, Prefs.MAX_BLUR, Prefs.blur(),
+                    v -> v == 0 ? Component.translatable("ingamemessenger.screen.blur_off") : Component.translatable("ingamemessenger.screen.blur", v),
+                    Prefs::setBlur));
+            //?}
+            y += 28 + GAP + 4;
+            addRenderableWidget(new Glass.Switch(x, y, COL, ROW, () -> Component.translatable("ingamemessenger.screen.slide_in"),
+                    Prefs::slideIn, () -> true, Prefs::toggleSlideIn));
         } else if (tab == SOUND) {
             int y = contentY();
             addRenderableWidget(new Glass.Button(x, y, COL, ROW, () -> Component.translatable("ingamemessenger.sound.mic",
@@ -186,7 +199,7 @@ final class SettingsScreen extends BaseScreen {
             } else if (over) {
                 Panel.round(g, tx, ty, TAB_W, TAB_H, TAB_H / 2, Glass.FILL_HOVER);
             }
-            Component name = Component.translatable(i == CHAT ? "ingamemessenger.tab.chat"
+            Component name = Component.translatable(i == CHAT ? "ingamemessenger.tab.chat" : i == VIEW ? "ingamemessenger.tab.view"
                     : i == SOUND ? "ingamemessenger.tab.sound" : "ingamemessenger.tab.packs");
             Gfx.fittedText(g, font, name, tx + TAB_W / 2, ty + 5, TAB_W - 6, i == tab ? 0xFFFFFF : 0xC8CCD8, true, true);
         }
@@ -202,6 +215,9 @@ final class SettingsScreen extends BaseScreen {
             if (picking != 0) {
                 drawPicker(g, mx, my);
             }
+            return;
+        }
+        if (tab == VIEW) {
             return;
         }
         if (tab == CHAT) {

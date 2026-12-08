@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Εκτός σύνδεσης",
   "ingamemessenger.card.wrote": "Έγραψε: %s",
   "ingamemessenger.card.mention": "Αναφορά",
-  "ingamemessenger.screen.own_right": "Τα μηνύματά μου στα δεξιά"
+  "ingamemessenger.screen.own_right": "Τα μηνύματά μου στα δεξιά",
+  "ingamemessenger.tab.view": "Εμφάνιση",
+  "ingamemessenger.screen.shown": "Τα νέα μηνύματα μένουν: %s δ",
+  "ingamemessenger.clear": "Καθαρισμός οθόνης (το ιστορικό μένει)",
+  "ingamemessenger.clear.earlier": "Εμφάνιση παλαιότερων",
+  "ingamemessenger.screen.slide_in": "Ομαλή εμφάνιση νέων μηνυμάτων",
+  "ingamemessenger.screen.blur": "Θάμπωμα πίσω από το chat: %s",
+  "ingamemessenger.screen.blur_off": "Θάμπωμα πίσω από το chat: όχι"
 }

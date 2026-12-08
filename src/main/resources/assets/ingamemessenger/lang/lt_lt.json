@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Neprisijungęs",
   "ingamemessenger.card.wrote": "Parašė: %s",
   "ingamemessenger.card.mention": "Paminėjimas",
-  "ingamemessenger.screen.own_right": "Mano žinutės dešinėje"
+  "ingamemessenger.screen.own_right": "Mano žinutės dešinėje",
+  "ingamemessenger.tab.view": "Išvaizda",
+  "ingamemessenger.screen.shown": "Naujos žinutės matomos: %s s",
+  "ingamemessenger.clear": "Išvalyti ekraną (istorija lieka)",
+  "ingamemessenger.clear.earlier": "Rodyti ankstesnes žinutes",
+  "ingamemessenger.screen.slide_in": "Naujos žinutės įslysta sklandžiai",
+  "ingamemessenger.screen.blur": "Suliejimas už pokalbio: %s",
+  "ingamemessenger.screen.blur_off": "Suliejimas už pokalbio: išjungta"
 }

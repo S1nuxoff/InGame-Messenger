@@ -29,7 +29,12 @@ public final class Messenger {
     }
 
     /** One message, or one line of the game's chat shown as it came (raw). */
+    /** Counts the entries made, in the order they came to this client. */
+    private static long made;
+
     static final class Entry {
+        /** When it came to this client, as a count: for clearing the screen without the server's clock. */
+        final long seq = ++made;
         long id; // the server's; 0 for a line of the game's chat or one still being sent
         long channel;
         UUID sender;
@@ -48,6 +53,8 @@ public final class Messenger {
         long arrived;
         /** The pictures' layout, made when first drawn. */
         Object album;
+        /** Its layout on the chat, kept until something it depends on changes. */
+        Object layout;
         /** Lines of the game's chat joined in this one (a command's answer). */
         int lines = 1;
 
@@ -73,6 +80,8 @@ public final class Messenger {
         boolean loaded, loading, more = true;
         int unread;
         long lastRead, peerRead;
+        /** Cleared from the player's screen: entries up to this seq are hidden (until shown again or the next join). */
+        long clearedSeq;
         final Map<UUID, Long> typing = new HashMap<>();
         final Map<UUID, String> typingNames = new HashMap<>();
 
@@ -383,6 +392,7 @@ public final class Messenger {
         if (!nonce.isEmpty()) { // ours: in place of the one being sent
             for (int i = 0; i < c.list.size(); i++) {
                 if (nonce.equals(c.list.get(i).nonce)) {
+                    e.arrived = c.list.get(i).arrived; // already shown: no second slide-in, the same fade
                     c.list.set(i, e);
                     replaced = true;
                     break;

@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Не ў сетцы",
   "ingamemessenger.card.wrote": "Напісаў(ла): %s",
   "ingamemessenger.card.mention": "Згадка",
-  "ingamemessenger.screen.own_right": "Мае паведамленні справа"
+  "ingamemessenger.screen.own_right": "Мае паведамленні справа",
+  "ingamemessenger.tab.view": "Выгляд",
+  "ingamemessenger.screen.shown": "Новыя паведамленні бачныя: %s с",
+  "ingamemessenger.clear": "Ачысціць экран (гісторыя застанецца)",
+  "ingamemessenger.clear.earlier": "Паказаць раней",
+  "ingamemessenger.screen.slide_in": "Плаўнае з'яўленне новых паведамленняў",
+  "ingamemessenger.screen.blur": "Размыццё за чатам: %s",
+  "ingamemessenger.screen.blur_off": "Размыццё за чатам: няма"
 }

@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Offline",
   "ingamemessenger.card.wrote": "Menulis: %s",
   "ingamemessenger.card.mention": "Sebutan",
-  "ingamemessenger.screen.own_right": "Pesan saya di kanan"
+  "ingamemessenger.screen.own_right": "Pesan saya di kanan",
+  "ingamemessenger.tab.view": "Tampilan",
+  "ingamemessenger.screen.shown": "Pesan baru tampil: %s dtk",
+  "ingamemessenger.clear": "Bersihkan layar (riwayat tetap ada)",
+  "ingamemessenger.clear.earlier": "Tampilkan pesan sebelumnya",
+  "ingamemessenger.screen.slide_in": "Pesan baru muncul dengan halus",
+  "ingamemessenger.screen.blur": "Buram di belakang obrolan: %s",
+  "ingamemessenger.screen.blur_off": "Buram di belakang obrolan: mati"
 }

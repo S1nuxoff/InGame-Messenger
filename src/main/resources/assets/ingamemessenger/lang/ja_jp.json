@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "オフライン",
   "ingamemessenger.card.wrote": "発言: %s",
   "ingamemessenger.card.mention": "メンション",
-  "ingamemessenger.screen.own_right": "自分のメッセージを右側に"
+  "ingamemessenger.screen.own_right": "自分のメッセージを右側に",
+  "ingamemessenger.tab.view": "表示",
+  "ingamemessenger.screen.shown": "新着メッセージの表示時間: %s 秒",
+  "ingamemessenger.clear": "画面をクリア（履歴は残ります）",
+  "ingamemessenger.clear.earlier": "以前のメッセージを表示",
+  "ingamemessenger.screen.slide_in": "新着メッセージをスライド表示",
+  "ingamemessenger.screen.blur": "チャットの背景のぼかし: %s",
+  "ingamemessenger.screen.blur_off": "チャットの背景のぼかし: なし"
 }

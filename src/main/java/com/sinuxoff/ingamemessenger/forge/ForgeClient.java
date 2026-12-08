@@ -101,6 +101,34 @@ final class ForgeClient {
             }
         });
         bus.addListener((ScreenEvent.Closing e) -> ClientEvents.screenClosing(e.getScreen()));
+        //? if <1.20.5 {
+        /^// Forge draws health, food, armour, air, experience as its own overlays, not through the game's hotbar
+        bus.addListener((net.minecraftforge.client.event.RenderGuiOverlayEvent.Pre e) -> {
+            if (ClientEvents.hideHotbar() && hotbarPart(e.getOverlay())) {
+                e.setCanceled(true);
+            }
+        });
+        ^///?}
         *///?}
     }
+
+    //? if <1.20.5 {
+    /*private static boolean hotbarPart(net.minecraftforge.client.gui.overlay.NamedGuiOverlay o) {
+        for (var v : new net.minecraftforge.client.gui.overlay.VanillaGuiOverlay[]{
+                net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.HOTBAR,
+                net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.PLAYER_HEALTH,
+                net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.ARMOR_LEVEL,
+                net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.FOOD_LEVEL,
+                net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.AIR_LEVEL,
+                net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.MOUNT_HEALTH,
+                net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.JUMP_BAR,
+                net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.EXPERIENCE_BAR,
+                net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.ITEM_NAME}) {
+            if (v.id().equals(o.id())) {
+                return true;
+            }
+        }
+        return false;
+    }
+    *///?}
 }

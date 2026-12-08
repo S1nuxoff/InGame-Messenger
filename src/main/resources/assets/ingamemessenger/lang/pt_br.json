@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Offline",
   "ingamemessenger.card.wrote": "Escreveu: %s",
   "ingamemessenger.card.mention": "Menção",
-  "ingamemessenger.screen.own_right": "Minhas mensagens à direita"
+  "ingamemessenger.screen.own_right": "Minhas mensagens à direita",
+  "ingamemessenger.tab.view": "Visual",
+  "ingamemessenger.screen.shown": "Novas mensagens ficam: %s s",
+  "ingamemessenger.clear": "Limpar a tela (o histórico fica)",
+  "ingamemessenger.clear.earlier": "Mostrar mensagens anteriores",
+  "ingamemessenger.screen.slide_in": "Novas mensagens deslizam para a tela",
+  "ingamemessenger.screen.blur": "Desfoque atrás do chat: %s",
+  "ingamemessenger.screen.blur_off": "Desfoque atrás do chat: desligado"
 }

@@ -22,6 +22,7 @@ final class Prefs {
     static final int MIN_LINES = 3, MAX_LINES = 24;
     static final int MIN_HEIGHT = 10, MAX_HEIGHT = 40;
     static final int MIN_SCALE = 50, MAX_SCALE = 150;
+    static final int MIN_SHOWN = 3, MAX_SHOWN = 60, MAX_BLUR = 10;
     static final int MAX_VOICE_VOLUME = 200;
     private static final int MAX_RECENT = 32, MAX_RECENT_REACTIONS = 16;
     private static final Gson GSON = new Gson();
@@ -41,11 +42,15 @@ final class Prefs {
     private static int chatHeight = 20;
     /** Chat scale in percent, on top of Minecraft's chat scale. */
     private static int chatScale = 100;
+    /** Seconds a new message stays on the closed chat. */
+    private static int shownSeconds = 10;
     private static boolean pinned;
     private static boolean showTyping = true, seeTyping = true;
     private static boolean ownRight, keepOpen;
     private static boolean serverNotices = true;
-    private static boolean hideHotbar = true, blurBehind = true;
+    private static boolean hideHotbar = true, slideIn = true;
+    /** Blur behind the open chat, 0 (none) to 10, as the game's menus have it. */
+    private static int blur = 5;
     /** Line spacing was raised once for the bubbles; not again if the player lowers it. */
     private static boolean spacingSet;
     private static int voiceVolume = 100, voiceSpeed = 100;
@@ -77,6 +82,7 @@ final class Prefs {
             stickerLines = clamp(getInt(o, "stickerLines", stickerLines), MIN_LINES, MAX_LINES);
             chatHeight = clamp(getInt(o, "chatHeight", chatHeight), MIN_HEIGHT, MAX_HEIGHT);
             chatScale = clamp(getInt(o, "chatScale", chatScale), MIN_SCALE, MAX_SCALE);
+            shownSeconds = clamp(getInt(o, "shownSeconds", shownSeconds), MIN_SHOWN, MAX_SHOWN);
             pinned = getBool(o, "pinned", pinned);
             showTyping = getBool(o, "showTyping", showTyping);
             seeTyping = getBool(o, "seeTyping", seeTyping);
@@ -84,7 +90,8 @@ final class Prefs {
             keepOpen = getBool(o, "keepOpen", keepOpen);
             serverNotices = getBool(o, "serverNotices", serverNotices);
             hideHotbar = getBool(o, "hideHotbar", hideHotbar);
-            blurBehind = getBool(o, "blurBehind", blurBehind);
+            blur = clamp(getInt(o, "blur", getBool(o, "blurBehind", true) ? blur : 0), 0, MAX_BLUR);
+            slideIn = getBool(o, "slideIn", slideIn);
             spacingSet = getBool(o, "spacingSet", spacingSet);
             voiceVolume = clamp(getInt(o, "voiceVolume", voiceVolume), 0, MAX_VOICE_VOLUME);
             int speed = getInt(o, "voiceSpeed", voiceSpeed);
@@ -107,6 +114,7 @@ final class Prefs {
         o.addProperty("stickerLines", stickerLines);
         o.addProperty("chatHeight", chatHeight);
         o.addProperty("chatScale", chatScale);
+        o.addProperty("shownSeconds", shownSeconds);
         o.addProperty("pinned", pinned);
         o.addProperty("showTyping", showTyping);
         o.addProperty("seeTyping", seeTyping);
@@ -114,7 +122,8 @@ final class Prefs {
         o.addProperty("keepOpen", keepOpen);
         o.addProperty("serverNotices", serverNotices);
         o.addProperty("hideHotbar", hideHotbar);
-        o.addProperty("blurBehind", blurBehind);
+        o.addProperty("blur", blur);
+        o.addProperty("slideIn", slideIn);
         o.addProperty("spacingSet", spacingSet);
         o.addProperty("voiceVolume", voiceVolume);
         o.addProperty("voiceSpeed", voiceSpeed);
@@ -254,6 +263,17 @@ final class Prefs {
         }
     }
 
+    static int shownSeconds() {
+        load();
+        return shownSeconds;
+    }
+
+    static void setShownSeconds(int s) {
+        load();
+        shownSeconds = clamp(s, MIN_SHOWN, MAX_SHOWN);
+        save();
+    }
+
     static boolean pinned() {
         load();
         return pinned;
@@ -305,14 +325,26 @@ final class Prefs {
         save();
     }
 
-    static boolean blurBehind() {
+    static int blur() {
         load();
-        return blurBehind;
+        return blur;
     }
 
-    static void toggleBlurBehind() {
+    static void setBlur(int b) {
         load();
-        blurBehind = !blurBehind;
+        blur = clamp(b, 0, MAX_BLUR);
+        save();
+    }
+
+    /** New messages slide into the chat. */
+    static boolean slideIn() {
+        load();
+        return slideIn;
+    }
+
+    static void toggleSlideIn() {
+        load();
+        slideIn = !slideIn;
         save();
     }
 

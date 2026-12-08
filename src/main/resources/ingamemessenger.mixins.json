@@ -17,6 +17,7 @@
     "ScreenInvoker",
     "ChatTextClipMixin",
     "TextureFilterMixin",
+    "OptionsBlurMixin",
     "ChatScreenAccessor",
     "CommandSuggestionsAccessor",
     "EditBoxAccessor",

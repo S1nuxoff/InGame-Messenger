@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Offline",
   "ingamemessenger.card.wrote": "Írta: %s",
   "ingamemessenger.card.mention": "Említés",
-  "ingamemessenger.screen.own_right": "Saját üzeneteim a jobb oldalon"
+  "ingamemessenger.screen.own_right": "Saját üzeneteim a jobb oldalon",
+  "ingamemessenger.tab.view": "Megjelenés",
+  "ingamemessenger.screen.shown": "Új üzenetek látszanak: %s mp",
+  "ingamemessenger.clear": "Képernyő törlése (az előzmények megmaradnak)",
+  "ingamemessenger.clear.earlier": "Korábbi üzenetek",
+  "ingamemessenger.screen.slide_in": "Az új üzenetek becsúsznak",
+  "ingamemessenger.screen.blur": "Elmosás a chat mögött: %s",
+  "ingamemessenger.screen.blur_off": "Elmosás a chat mögött: ki"
 }

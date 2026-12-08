@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Offline",
   "ingamemessenger.card.wrote": "Skrev: %s",
   "ingamemessenger.card.mention": "Omtale",
-  "ingamemessenger.screen.own_right": "Mine beskeder til højre"
+  "ingamemessenger.screen.own_right": "Mine beskeder til højre",
+  "ingamemessenger.tab.view": "Visning",
+  "ingamemessenger.screen.shown": "Nye beskeder vises i: %s s",
+  "ingamemessenger.clear": "Ryd skærmen (historikken bevares)",
+  "ingamemessenger.clear.earlier": "Vis tidligere beskeder",
+  "ingamemessenger.screen.slide_in": "Nye beskeder glider ind",
+  "ingamemessenger.screen.blur": "Sløring bag chatten: %s",
+  "ingamemessenger.screen.blur_off": "Sløring bag chatten: fra"
 }

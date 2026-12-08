@@ -6,7 +6,8 @@
   "client": [
     "GuiMixin",
     "KeyboardHandlerMixin",
-    "GameRendererMixin"
+    "GameRendererMixin",
+    "ForgeLayersMixin"
   ],
   "injectors": {
     "defaultRequire": 1

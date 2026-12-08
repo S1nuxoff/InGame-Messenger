@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "离线",
   "ingamemessenger.card.wrote": "写道：%s",
   "ingamemessenger.card.mention": "提及",
-  "ingamemessenger.screen.own_right": "我的消息在右侧"
+  "ingamemessenger.screen.own_right": "我的消息在右侧",
+  "ingamemessenger.tab.view": "外观",
+  "ingamemessenger.screen.shown": "新消息显示：%s 秒",
+  "ingamemessenger.clear": "清空屏幕（历史保留）",
+  "ingamemessenger.clear.earlier": "显示更早的消息",
+  "ingamemessenger.screen.slide_in": "新消息平滑滑入",
+  "ingamemessenger.screen.blur": "聊天背后模糊：%s",
+  "ingamemessenger.screen.blur_off": "聊天背后模糊：关"
 }

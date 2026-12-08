@@ -29,8 +29,6 @@ final class Feed {
 
     private static final int AV = Faces.AV, FACE = 16, PAD = 8, PAD_V = 3, LINE = 10, GAP = 3, RUN_GAP = 7, DATE_H = 16;
     private static final int BUBBLE = 0x1E2333, BUBBLE_MINE = 0x33287A, BUBBLE_SYSTEM = 0x15181F, BUBBLE_ALPHA = 0xA8;
-    /** How long a message stays on the closed chat. */
-    private static final long SHOWN_MS = 10_000;
 
     /** Scroll from the bottom, in chat pixels: where it's going and where it is. */
     private static float target, at;
@@ -46,6 +44,56 @@ final class Feed {
     }
 
     private static final int QUOTE_H = LINE + 3, RX_H = 14;
+
+    /** A message's layout and the parts of it drawn each frame, with what they were made from. */
+    private static final class Layout {
+        Box box;
+        Component quote;
+        String[] quoted;
+        List<Messenger.Reaction> rx;
+        com.sinuxoff.ingamemessenger.core.text.ChatText.Location loc;
+        boolean me;
+        // made from
+        int gen, lines;
+        Object body, raw;
+        long edited;
+        String reactions, name;
+        boolean replyGone;
+        Messenger.Entry prev, next;
+    }
+
+    /** Bumped when something every layout depends on changes: edits, deletions, pages, names, the chat's size, settings. */
+    private static int gen;
+    private static int env;
+
+    /** The message's layout, made again only when it or its neighbours changed. */
+    private static Layout layoutOf(Messenger.Entry e, Messenger.Entry prev, Messenger.Entry next, int chatW, Font font) {
+        Layout l = e.layout instanceof Layout x ? x : null;
+        if (l != null && l.gen == gen && l.body == e.body && l.raw == e.raw && l.edited == e.edited && l.reactions == e.reactions
+                && l.replyGone == e.replyGone && l.lines == e.lines && l.name == e.name && l.prev == prev && l.next == next) {
+            return l;
+        }
+        l = new Layout();
+        l.gen = gen;
+        l.body = e.body;
+        l.raw = e.raw;
+        l.edited = e.edited;
+        l.reactions = e.reactions;
+        l.replyGone = e.replyGone;
+        l.lines = e.lines;
+        l.name = e.name;
+        l.prev = prev;
+        l.next = next;
+        l.quote = quote(e);
+        long r = Messenger.replyOf(e);
+        l.quoted = r > 0 ? ChatReplies.replyInfo(r) : null;
+        l.rx = reactions(e);
+        l.loc = "text".equals(e.kind) ? com.sinuxoff.ingamemessenger.core.text.ChatText.parseLocation(e.text()) : null;
+        l.me = !e.mine() && "text".equals(e.kind) && ChatDecor.mentionsMe(Component.literal(e.text()), e.name);
+        l.box = box(e, prev, next, chatW, font, l);
+        e.layout = l;
+        return l;
+    }
 
     // Clickable text
 
@@ -65,6 +113,63 @@ final class Feed {
     /** Scrolls the open channel to a message, loading older pages until it's there. */
     static void jumpTo(long id) {
         wanted = id;
+        Messenger.Chan c = Messenger.open();
+        if (c != null) {
+            c.clearedSeq = 0; // it may be among the cleared ones
+        }
+    }
+
+    /** Clears the open channel from the screen; its history stays. */
+    static void clearScreen() {
+        Messenger.Chan c = Messenger.open();
+        if (c != null && !c.list.isEmpty()) {
+            for (Messenger.Entry e : c.list) {
+                c.clearedSeq = Math.max(c.clearedSeq, e.seq);
+            }
+            target = at = 0;
+            unseen = 0;
+        }
+    }
+
+    /** Whether the open channel has anything on the screen to clear. */
+    static boolean canClear() {
+        Messenger.Chan c = Messenger.open();
+        return c != null && !c.list.isEmpty() && c.list.get(c.list.size() - 1).seq > c.clearedSeq;
+    }
+
+    /** What's left of a channel on the screen: the messages after it was cleared. */
+    private static List<Messenger.Entry> shown(Messenger.Chan c) {
+        if (c.clearedSeq == 0) {
+            return c.list;
+        }
+        int from = c.list.size();
+        while (from > 0 && c.list.get(from - 1).seq > c.clearedSeq) {
+            from--;
+        }
+        return c.list.subList(from, c.list.size());
+    }
+
+    /** The "show earlier" pill over a cleared channel, in chat pixels: {x, y, w, h}, or null. */
+    private static int[] earlier;
+
+    private static boolean clickEarlier(double mx, double my) {
+        if (earlier == null) {
+            return false;
+        }
+        float lx = (float) ((mx - frameShiftX) / frameScale) - 4, ly = (float) ((my - frameShiftY) / frameScale);
+        if (lx >= earlier[0] && lx < earlier[0] + earlier[2] && ly >= earlier[1] && ly < earlier[1] + earlier[3]) {
+            showEarlier();
+            return true;
+        }
+        return false;
+    }
+
+    /** Shows the cleared messages of the open channel again. */
+    static void showEarlier() {
+        Messenger.Chan c = Messenger.open();
+        if (c != null) {
+            c.clearedSeq = 0;
+        }
     }
 
     private static boolean clickQuote(double mx, double my) {
@@ -146,7 +251,7 @@ final class Feed {
 
     /** A click on a text: as in the game's chat; with shift, its insertion goes into the input. */
     static boolean click(net.minecraft.client.gui.screens.ChatScreen screen, double mx, double my) {
-        if (open && clickQuote(mx, my)) {
+        if (open && (clickEarlier(mx, my) || clickQuote(mx, my))) {
             return true;
         }
         var s = styleAt(mx, my);
@@ -278,11 +383,11 @@ final class Feed {
     }
 
     /** Lays out a message, with room for its quote and its reactions. */
-    private static Box box(Messenger.Entry e, Messenger.Entry prev, Messenger.Entry next, int chatW, Font font) {
-        Box b = layout(e, prev, next, chatW, font);
-        int extra = (quote(e) != null && !"sticker".equals(e.kind) ? QUOTE_H : 0) + (reactions(e).isEmpty() ? 0 : RX_H);
+    private static Box box(Messenger.Entry e, Messenger.Entry prev, Messenger.Entry next, int chatW, Font font, Layout lay) {
+        Box b = layout(e, prev, next, chatW, font, lay);
+        Component q = lay.quote;
+        int extra = (q != null && !"sticker".equals(e.kind) ? QUOTE_H : 0) + (lay.rx.isEmpty() ? 0 : RX_H);
         int w = b.w();
-        Component q = quote(e);
         if (q != null && !"sticker".equals(e.kind)) {
             w = Math.max(w, Math.min(font.width(q) + 6, chatW - AV - 2 * PAD - 4));
         }
@@ -290,8 +395,9 @@ final class Feed {
     }
 
     /** Lays out a message; prev is the one above it (for the name, the face's run and the date). */
-    private static Box layout(Messenger.Entry e, Messenger.Entry prev, Messenger.Entry next, int chatW, Font font) {
-        boolean date = prev == null || ChatDates.dayOf(prev.time) != ChatDates.dayOf(e.time);
+    private static Box layout(Messenger.Entry e, Messenger.Entry prev, Messenger.Entry next, int chatW, Font font, Layout lay) {
+        // the open chat starts each day with its date; the closed one only marks a new day between two lines it shows
+        boolean date = prev == null ? open : ChatDates.dayOf(prev.time) != ChatDates.dayOf(e.time);
         Messenger.Chan ch = Messenger.channels.get(e.channel);
         boolean right = onRight(e); // ours on the right: no name, no face (like a phone's messenger)
         boolean named = !right && (date || !sameRun(prev, e)) && (ch == null || !ch.dm());
@@ -306,7 +412,7 @@ final class Feed {
             int w = Math.max(ChatVoiceNotes.VOICE_W + timeW0, named ? font.width(nameOf(e)) : 0);
             return new Box(e, (named ? LINE : 0) + 19 + 2 * PAD_V + (date ? DATE_H : 0), named, face, date, List.of(), w, false);
         }
-        if ("text".equals(e.kind) && com.sinuxoff.ingamemessenger.core.text.ChatText.parseLocation(e.text()) != null) { // a location card
+        if (lay.loc != null) { // a location card
             int w = Math.max(ChatLocations.LOC_W + timeW0, named ? font.width(nameOf(e)) : 0);
             return new Box(e, (named ? LINE : 0) + 2 * LINE + 2 * PAD_V + (date ? DATE_H : 0), named, face, date, List.of(), w, false);
         }
@@ -374,7 +480,8 @@ final class Feed {
     }
 
     /** Draws a message with its bottom at y; returns its top. */
-    private static int draw(GuiGraphicsExtractor g, Box b, int y, int chatW, float a, Font font) {
+    private static int draw(GuiGraphicsExtractor g, Layout lay, int y, int chatW, float a, Font font) {
+        Box b = lay.box;
         Messenger.Entry e = b.e();
         int top = y - b.h();
         if (b.date()) {
@@ -386,7 +493,7 @@ final class Feed {
             Library.Sticker st = Library.get(e.body.has("p") ? e.body.get("p").getAsString() : "", e.body.has("s") ? e.body.get("s").getAsString() : "");
             int sh = stickerH(), sw = st == null ? sh : Math.round(Math.min(sh * st.aspect(), sh * 1.6f));
             int sx = right ? chatW - 2 - sw : AV;
-            List<Messenger.Reaction> rx = reactions(e);
+            List<Messenger.Reaction> rx = lay.rx;
             if (!rx.isEmpty()) {
                 drawReactions(g, e, rx, sx, y, a, font);
                 y -= RX_H;
@@ -408,34 +515,34 @@ final class Feed {
             Panel.round(g, sx + sw - tw - 2, y - 11, tw, 9, 4, (int) (a * 0x90) << 24);
             ChatDates.smallText(g, t, sx + sw - tw + 2, y - 9, (int) (a * 0xE0) << 24 | 0xE4E6EE);
         } else {
-            List<Messenger.Reaction> rx = reactions(e);
+            List<Messenger.Reaction> rx = lay.rx;
             if (!rx.isEmpty()) { // the reactions' row under the bubble
                 drawReactions(g, e, rx, right ? chatW - 2 - (b.w() + 2 * PAD) : AV - PAD, y, a, font);
                 y -= RX_H;
             }
             int bw = b.w() + 2 * PAD, bh = b.h() - (b.date() ? DATE_H : 0) - (rx.isEmpty() ? 0 : RX_H);
             int bx = right ? chatW - 2 - bw : AV - PAD, by = y - bh;
-            boolean me = !e.mine() && "text".equals(e.kind) && ChatDecor.mentionsMe(Component.literal(e.text()), e.name);
+            boolean me = lay.me;
             bubble(g, bx, by, bw, bh, !isPlayer(e) ? BUBBLE_SYSTEM : me ? 0x332A5C : e.mine() ? BUBBLE_MINE : BUBBLE, e.nonce.isEmpty() ? a : a * 0.6f, b.face() ? right ? 1 : -1 : 0);
             int tx = bx + PAD, ty = by + PAD_V + 1;
             if (b.named()) {
                 text(g, font, nameOf(e).getVisualOrderText(), tx, ty, textCol);
                 ty += LINE;
             }
-            Component q = quote(e);
+            Component q = lay.quote;
             if (q != null) { // the answered message: a bar in its author's color, the author, the start of it
                 int qw = Math.min(font.width(q) + 6, bw - 2 * PAD);
                 Panel.round(g, tx - 3, ty - 1, qw + 4, LINE + 1, 4, (int) (a * 0x26) << 24 | 0xFFFFFF);
                 if (open) {
                     quotes.add(new long[]{Messenger.replyOf(e), tx - 3, ty - 1, qw + 4, LINE + 1});
                 }
-                String[] qi = ChatReplies.replyInfo((int) Messenger.replyOf(e));
+                String[] qi = lay.quoted;
                 g.fill(tx - 2, ty, tx, ty + 9, (int) (a * 255) << 24 | (qi != null && qi[0] != null ? ChatDecor.nameColor(qi[0]) : 0x8E95A6));
                 Gfx.text(g, font, font.plainSubstrByWidth(q.getString(), qw - 2).length() >= q.getString().length() ? q
                         : Component.literal(font.plainSubstrByWidth(q.getString(), qw - 8) + "\u2026").withStyle(st -> st.withColor(0xB8BECC)), tx + 3, ty, textCol, false);
                 ty += QUOTE_H;
             }
-            var loc = "text".equals(e.kind) ? com.sinuxoff.ingamemessenger.core.text.ChatText.parseLocation(e.text()) : null;
+            var loc = lay.loc;
             if (loc != null) {
                 ChatLocations.drawLoc(g, loc, tx, ty - 1, a);
             } else if ("voice".equals(e.kind)) {
@@ -467,7 +574,7 @@ final class Feed {
             }
         }
         if (e.id > 0 && isPlayer(e) && Messenger.channels.containsKey(e.channel)) {
-            int bw = b.w() + 2 * PAD, bh = b.h() - (b.date() ? DATE_H : 0) - (reactions(e).isEmpty() ? 0 : RX_H);
+            int bw = b.w() + 2 * PAD, bh = b.h() - (b.date() ? DATE_H : 0) - (lay.rx.isEmpty() ? 0 : RX_H);
             boolean right2 = onRight(e);
             int bx = "sticker".equals(e.kind) ? (right2 ? chatW - 2 - b.w() : AV) : right2 ? chatW - 2 - bw : AV - PAD;
             // the text bubble's branch already moved y above the reactions' row
@@ -495,6 +602,21 @@ final class Feed {
 
     // The chat
 
+    private static final float SLIDE_MS = 180f;
+
+    /** How far a new message is into its place: 0 just come, 1 there (always 1 with the slide off, and for history). */
+    private static float slideIn(Messenger.Entry e, long now) {
+        if (e.arrived == 0 || !Prefs.slideIn()) {
+            return 1f;
+        }
+        float t = (now - e.arrived) / SLIDE_MS;
+        if (t >= 1f) {
+            return 1f;
+        }
+        float u = 1f - Math.max(0f, t);
+        return 1f - u * u * u;
+    }
+
     static boolean visible() {
         return open;
     }
@@ -509,6 +631,7 @@ final class Feed {
     }
 
     static void changed() {
+        gen++;
     }
 
     /** A message came: counted on the down button if scrolled up in its channel. */
@@ -538,16 +661,24 @@ final class Feed {
         long now = System.currentTimeMillis();
         float dt = lastFrame == 0 ? 0 : Math.min(0.1f, (now - lastFrame) / 1000f);
         lastFrame = now;
+        // the chat's size, open or closed, and the settings the layout uses: all laid out again when they change
+        int env = java.util.Objects.hash(chatW, focused, Prefs.ownRight(), Prefs.stickerLines(), System.identityHashCode(font),
+                mc.options.languageCode);
+        if (env != Feed.env) {
+            Feed.env = env;
+            gen++;
+        }
 
+        long shownMs = Prefs.shownSeconds() * 1000L; // how long a message stays on the closed chat
         List<Messenger.Entry> list;
         if (focused) {
             Messenger.Chan c = Messenger.open();
-            list = c == null ? List.of() : c.list;
+            list = c == null ? List.of() : shown(c);
         } else { // closed: what arrived lately, from every channel
             list = new ArrayList<>();
             for (Messenger.Chan c : Messenger.channels.values()) {
                 for (Messenger.Entry e : c.list) {
-                    if (e.arrived > now - SHOWN_MS) {
+                    if (e.arrived > now - shownMs && e.seq > c.clearedSeq) {
                         list.add(e);
                     }
                 }
@@ -574,24 +705,44 @@ final class Feed {
         int total = 0;
         for (int i = list.size() - 1; i >= 0; i--) {
             Messenger.Entry e = list.get(i);
-            Box b = box(e, i > 0 ? list.get(i - 1) : null, i + 1 < list.size() ? list.get(i + 1) : null, chatW, font);
+            Layout l = layoutOf(e, i > 0 ? list.get(i - 1) : null, i + 1 < list.size() ? list.get(i + 1) : null, chatW, font);
+            Box b = l.box;
             float a = 1f;
             if (!focused) {
                 long age = now - e.arrived;
-                a = (float) Mth.clamp((SHOWN_MS - age) / 1000.0, 0, 1) * (float) (mc.options.chatOpacity().get() * 0.9 + 0.1);
+                a = (float) Mth.clamp((shownMs - age) / 1000.0, 0, 1) * (float) (mc.options.chatOpacity().get() * 0.9 + 0.1);
             }
-            if (y - b.h() < bottom && a > 0.02f) {
-                draw(g, b, y, chatW, a, font);
+            int step = b.h() + (i > 0 && sameRun(list.get(i - 1), e) ? GAP : RUN_GAP);
+            // a message that just came slides up from under the chat's bottom, the ones above make room smoothly
+            int lift = Math.round((1f - slideIn(e, now)) * step);
+            if (y + lift - b.h() < bottom && a > 0.02f) {
+                if (lift > 0) {
+                    Gfx.push(g);
+                    Gfx.move(g, 0f, lift);
+                }
+                draw(g, l, y, chatW, a, font);
+                if (lift > 0) {
+                    Gfx.pop(g);
+                }
             }
             if (focused) {
                 offsets.put(e.id, new int[]{total, b.h()});
             }
-            int step = b.h() + (i > 0 && sameRun(list.get(i - 1), e) ? GAP : RUN_GAP);
-            y -= step;
+            y -= step - lift;
             total += step;
             if (y < top - 200 && !focused && wanted == 0) {
                 break;
             }
+        }
+        earlier = null;
+        Messenger.Chan oc = focused ? Messenger.open() : null;
+        if (oc != null && oc.clearedSeq > 0 && y > top - 20) { // over what's left of a cleared channel: show the rest again
+            Component t = Component.translatable("ingamemessenger.clear.earlier");
+            int w = font.width(t) + 14, px = (chatW - w) / 2, py = Math.max(top + 2, y - 16);
+            Panel.round(g, px, py, w, 13, 6, 0xB01B1F2A);
+            Gfx.text(g, font, t, px + 7, py + 3, 0xFFC8CCD8, false);
+            earlier = new int[]{px, py, w, 13};
+            total += 18;
         }
         Gfx.pop(g);
         Gfx.unscissor(g);
@@ -622,7 +773,7 @@ final class Feed {
                     wanted = 0; // gone (deleted, or not in this channel)
                 }
             }
-            if (c != null && at >= max - 4 && c.more) { // at the top: the page before
+            if (c != null && at >= max - 4 && c.more && c.clearedSeq == 0) { // at the top: the page before
                 Messenger.older();
             }
             if (atBottom()) {

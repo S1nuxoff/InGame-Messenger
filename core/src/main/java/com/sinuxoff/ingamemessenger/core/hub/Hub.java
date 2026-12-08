@@ -167,6 +167,9 @@ public final class Hub {
         albums.tick(now);
         moderation.tick(now);
         names(false);
+        if (DEV && botsOn) {
+            botTurn();
+        }
         unanswered.forEach((id, t) -> {
             if (now - t > 5000 && unanswered.remove(id) != null && platform.settings().installHint()) {
                 platform.say(id, "ingamemessenger.plain.install",
@@ -938,6 +941,47 @@ public final class Hub {
             return peerVoiceAs;
         }
         return null;
+    }
+
+    // Test bots: on test servers, "/messenger bots on" has a few players talk in the general chat
+
+    private static final String[] BOTS = {"Mia", "Kenji", "Lucas", "Ava"};
+    private static final String[] BOT_LINES = {"anyone up for the nether?", "lol", "found diamonds at y -58",
+            "who took my pickaxe", "brb", "the creeper got my house again", "gg", "can someone tp me",
+            "i'm building a castle by the river, come see it when you're done with whatever you're doing over there",
+            "ok", "nice", "where is spawn", "trade you 10 iron for a saddle?", "haha", "night everyone",
+            "wait what", "that's crazy", "on my way", "i need more torches", "this lag tho"};
+    private volatile boolean botsOn;
+    private int botTurn;
+    private long botLast;
+
+    /** Turns the test bots on or off; only on test servers. */
+    public String bots(boolean on) {
+        if (!DEV) {
+            return "only on test servers (-Dingamemessenger.dev=true)";
+        }
+        botsOn = on;
+        return on ? "test bots talk in the general chat every few seconds" : "test bots quiet";
+    }
+
+    private void botTurn() {
+        Channel game = channels.get(gameChat());
+        if (game == null) {
+            return;
+        }
+        int t = botTurn++;
+        String bot = BOTS[t % BOTS.length];
+        UUID id = UUID.nameUUIDFromBytes(("ingamemessenger:test-peer:" + bot).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        peers.put(id, bot);
+        String line = BOT_LINES[t * 7 % BOT_LINES.length];
+        JsonObject b = new JsonObject();
+        b.addProperty("t", line);
+        long answered = botLast;
+        Message m = deliver(id, bot, game, "text", b.toString(), line, t % 3 == 2 ? answered : 0, null);
+        if (t % 4 == 3 && answered > 0) {
+            react(id, bot, new Proto.React(answered, String.valueOf(t % Protocol.BUILT_IN_REACTIONS)));
+        }
+        botLast = m.id();
     }
 
     /**

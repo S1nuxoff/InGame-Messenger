@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Offline",
   "ingamemessenger.card.wrote": "Schreef: %s",
   "ingamemessenger.card.mention": "Vermelding",
-  "ingamemessenger.screen.own_right": "Mijn berichten aan de rechterkant"
+  "ingamemessenger.screen.own_right": "Mijn berichten aan de rechterkant",
+  "ingamemessenger.tab.view": "Weergave",
+  "ingamemessenger.screen.shown": "Nieuwe berichten blijven: %s s",
+  "ingamemessenger.clear": "Scherm wissen (geschiedenis blijft)",
+  "ingamemessenger.clear.earlier": "Eerdere berichten tonen",
+  "ingamemessenger.screen.slide_in": "Nieuwe berichten schuiven in beeld",
+  "ingamemessenger.screen.blur": "Vervaging achter de chat: %s",
+  "ingamemessenger.screen.blur_off": "Vervaging achter de chat: uit"
 }

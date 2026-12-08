@@ -116,5 +116,12 @@
   "ingamemessenger.card.offline": "Offline",
   "ingamemessenger.card.wrote": "A scris: %s",
   "ingamemessenger.card.mention": "Mențiune",
-  "ingamemessenger.screen.own_right": "Mesajele mele în dreapta"
+  "ingamemessenger.screen.own_right": "Mesajele mele în dreapta",
+  "ingamemessenger.tab.view": "Aspect",
+  "ingamemessenger.screen.shown": "Mesajele noi rămân: %s s",
+  "ingamemessenger.clear": "Golește ecranul (istoricul rămâne)",
+  "ingamemessenger.clear.earlier": "Arată mesajele anterioare",
+  "ingamemessenger.screen.slide_in": "Mesajele noi apar lin",
+  "ingamemessenger.screen.blur": "Estompare în spatele chatului: %s",
+  "ingamemessenger.screen.blur_off": "Estompare în spatele chatului: oprită"
 }
