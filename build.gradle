@@ -113,6 +113,7 @@ def otherLoaders = ['fabric', 'neoforge', 'forge'] - loader
 def loaderFiles = [fabric: ['fabric.mod.json'], neoforge: ['META-INF/neoforge.mods.toml'], forge: ['META-INF/mods.toml', 'pack.mcmeta']]
 sourceSets.main {
     java.srcDir rootProject.file('core/src/main/java')
+    resources.srcDir rootProject.file('core/src/main/resources')
     otherLoaders.each { java.exclude "com/sinuxoff/ingamemessenger/$it/**" }
     otherLoaders.each { resources.exclude loaderFiles[it] }
     if (loader == 'neoforge') {

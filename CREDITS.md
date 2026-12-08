@@ -5,6 +5,9 @@
 - Built-in reaction emoji (`assets/ingamemessenger/textures/gui/emoji/`): [Twemoji](https://github.com/jdecked/twemoji),
   © Twitter, Inc and other contributors, licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   Resized.
+- Starter emoji pack (`core/src/main/resources/ingamemessenger/starter-emoji/`, put into a server's `emoji/twemoji/` once):
+  the same [Twemoji](https://github.com/jdecked/twemoji), © Twitter, Inc and other contributors,
+  [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Libraries bundled in the mod
 

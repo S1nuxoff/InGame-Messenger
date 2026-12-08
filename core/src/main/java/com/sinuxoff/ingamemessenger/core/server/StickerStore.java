@@ -71,6 +71,9 @@ public final class StickerStore {
         for (String kind : new String[]{"stickers", "emoji"}) {
             Path root = dir.resolve(kind);
             ensureFolder(root, kind);
+            if (kind.equals("emoji")) {
+                starter(root);
+            }
             for (Path packDir : sorted(root)) {
                 if (!Files.isDirectory(packDir) || packs.size() >= MAX_PACKS) {
                     continue;
@@ -134,6 +137,15 @@ public final class StickerStore {
         if (list.isEmpty()) {
             return null;
         }
+        if (meta.has("icon")) { // the pack's icon is its first one
+            String icon = meta.get("icon").getAsString();
+            JsonArray first = new JsonArray(), rest = new JsonArray();
+            for (var el : list) {
+                (el.getAsJsonObject().get("id").getAsString().equals(icon) ? first : rest).add(el);
+            }
+            first.addAll(rest);
+            list = first;
+        }
         JsonObject pack = new JsonObject();
         pack.addProperty("id", packId);
         pack.addProperty("title", meta.has("title") ? meta.get("title").getAsString() : packDir.getFileName().toString());
@@ -165,6 +177,42 @@ public final class StickerStore {
             out = id + "_" + n;
         }
         return out;
+    }
+
+    /**
+     * The starter emoji pack (Twemoji), put into the emoji folder once: a marker file remembers it, so a removed pack
+     * stays removed.
+     */
+    private void starter(Path root) {
+        Path marker = root.resolve(".starter-pack");
+        if (Files.exists(marker)) {
+            return;
+        }
+        String base = "/ingamemessenger/starter-emoji/";
+        try (var in = StickerStore.class.getResourceAsStream(base + "files.txt")) {
+            if (in == null) {
+                return;
+            }
+            Path pack = root.resolve("twemoji");
+            if (!Files.exists(pack)) {
+                Files.createDirectories(pack);
+                for (String f : new String(in.readAllBytes(), StandardCharsets.UTF_8).split("\\R")) {
+                    if (f.isBlank()) {
+                        continue;
+                    }
+                    try (var file = StickerStore.class.getResourceAsStream(base + "twemoji/" + f.strip())) {
+                        if (file != null) {
+                            Files.write(pack.resolve(f.strip()), file.readAllBytes());
+                        }
+                    }
+                }
+                log.accept("Stickers: added the starter emoji pack (Twemoji) to " + pack);
+            }
+            Files.writeString(marker, "The starter emoji pack was added once. Delete the twemoji folder to remove it for good.\n",
+                    StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            log.accept("Stickers: can't add the starter emoji pack: " + e);
+        }
     }
 
     private void ensureFolder(Path root, String kind) {
