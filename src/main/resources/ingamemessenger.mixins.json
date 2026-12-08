@@ -18,6 +18,7 @@
     "ChatTextClipMixin",
     "TextureFilterMixin",
     "OptionsBlurMixin",
+    "PostChainAccessor",
     "ChatScreenAccessor",
     "CommandSuggestionsAccessor",
     "EditBoxAccessor",

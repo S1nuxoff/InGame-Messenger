@@ -111,7 +111,7 @@ final class SettingsScreen extends BaseScreen {
             y += 28 + GAP;
             addRenderableWidget(new Glass.Slider(x, y, COL, 28, Prefs.MIN_SHOWN, Prefs.MAX_SHOWN, Prefs.shownSeconds(),
                     v -> Component.translatable("ingamemessenger.screen.shown", v), Prefs::setShownSeconds));
-            //? if >=1.21 {
+            //? if >=1.21 || <1.20.5 {
             y += 28 + GAP;
             addRenderableWidget(new Glass.Slider(x, y, COL, 28, 0, Prefs.MAX_BLUR, Prefs.blur(),
                     v -> v == 0 ? Component.translatable("ingamemessenger.screen.blur_off") : Component.translatable("ingamemessenger.screen.blur", v),

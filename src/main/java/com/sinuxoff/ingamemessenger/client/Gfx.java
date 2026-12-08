@@ -454,9 +454,47 @@ public final class Gfx {
         *///?} else if >=1.21 {
         /*Minecraft.getInstance().gameRenderer.processBlurEffect(partialTick);
         Minecraft.getInstance().getMainRenderTarget().bindWrite(false);
+        *///?} else if <1.20.5 {
+        /*oldBlur(partialTick);
         *///?}
         // 1.20.5 - 1.20.6 blur with blending on, made for the menus' background only: outside it the screen goes black
     }
+
+    //? if <1.20.5 {
+    /*private static net.minecraft.client.renderer.PostChain blurChain;
+    private static boolean blurFailed;
+    private static int blurW, blurH;
+
+    /^* Before 1.20.5 the game has no blur behind menus: the old blur post effect, its radius from the player's setting. ^/
+    private static void oldBlur(float partialTick) {
+        Minecraft mc = Minecraft.getInstance();
+        var main = mc.getMainRenderTarget();
+        if (blurFailed) {
+            return;
+        }
+        try {
+            if (blurChain == null) {
+                blurChain = new net.minecraft.client.renderer.PostChain(mc.getTextureManager(), mc.getResourceManager(), main,
+                        new net.minecraft.resources.Identifier("shaders/post/blur.json"));
+                blurW = blurH = -1;
+            }
+            if (blurW != main.width || blurH != main.height) {
+                blurW = main.width;
+                blurH = main.height;
+                blurChain.resize(blurW, blurH);
+            }
+            float radius = Math.max(1, Prefs.blur()) * 2f;
+            for (var pass : ((com.sinuxoff.ingamemessenger.mixin.PostChainAccessor) blurChain).ingamemessenger$passes()) {
+                pass.getEffect().safeGetUniform("Radius").set(radius);
+            }
+            blurChain.process(partialTick);
+        } catch (Exception e) {
+            blurFailed = true; // no blur rather than a broken screen
+            com.sinuxoff.ingamemessenger.InGameMessenger.LOG.warn("Blur behind the chat is off: {}", e.toString());
+        }
+        main.bindWrite(true);
+    }
+    *///?}
 
     static void item(GuiGraphicsExtractor g, net.minecraft.world.item.ItemStack stack, int x, int y) {
         //? if >=26.1 {
